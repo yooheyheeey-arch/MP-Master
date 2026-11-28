@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "id": "2022-b2",
+  "section": "b2",
+  "title": "令和4年度 秋期",
+  "paperUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_pm2_qs.pdf",
+  "answerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_pm2_ans.pdf",
+  "commentaryUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_pm2_cmnt.pdf",
+  "questions": [
+    {
+      "id": "2022-b2-1",
+      "number": 1,
+      "title": "システム開発プロジェクトにおける事業環境の変化への対応について",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2022-b2-q1.webp",
+          "alt": "IPA 令和4年度 秋期 PM 午後Ⅱ 問1 問題冊子",
+          "width": 1100,
+          "height": 1619
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "プロジェクトの名称と概要、あなたがどのような立場や役割で関わったかを整理する。",
+          "id": "overview",
+          "label": "論述の対象とするプロジェクトの概要",
+          "guide": "プロジェクトの設定と自身の役割を、設問ア〜ウまで一貫させる。"
+        },
+        {
+          "prompt": "プロジェクトの概要と目的、事業環境の変化、実行中にチーム外から受けた計画変更要求を述べる。",
+          "id": "a",
+          "label": "設問ア",
+          "max": 800
+        },
+        {
+          "prompt": "機会を生かす対応策と脅威を抑える対応策、確定した計画変更の内容を述べる。",
+          "id": "i",
+          "label": "設問イ",
+          "min": 800,
+          "max": 1600
+        },
+        {
+          "prompt": "変更計画を実施した状況とその結果を踏まえ、事業環境の変化への対応を評価する。",
+          "id": "u",
+          "label": "設問ウ",
+          "min": 600,
+          "max": 1200
+        }
+      ]
+    },
+    {
+      "id": "2022-b2-2",
+      "number": 2,
+      "title": "プロジェクト目標の達成のためのステークホルダとのコミュニケーションについて",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2022-b2-q2.webp",
+          "alt": "IPA 令和4年度 秋期 PM 午後Ⅱ 問2 問題冊子",
+          "width": 1100,
+          "height": 1619
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "プロジェクトの名称と概要、あなたがどのような立場や役割で関わったかを整理する。",
+          "id": "overview",
+          "label": "論述の対象とするプロジェクトの概要",
+          "guide": "プロジェクトの設定と自身の役割を、設問ア〜ウまで一貫させる。"
+        },
+        {
+          "prompt": "プロジェクトの概要と目標、主要ステークホルダが目標達成に及ぼす影響を述べる。",
+          "id": "a",
+          "label": "設問ア",
+          "max": 800
+        },
+        {
+          "prompt": "計画段階で確認した過大・相反する期待、その影響についての判断、目標達成を守るための働き掛けを述べる。",
+          "id": "i",
+          "label": "設問イ",
+          "min": 800,
+          "max": 1600
+        },
+        {
+          "prompt": "実行段階で発生した認識の不一致と原因、不一致の解消に向けて行った働き掛けを述べる。",
+          "id": "u",
+          "label": "設問ウ",
+          "min": 600,
+          "max": 1200
+        }
+      ]
+    }
+  ]
+}

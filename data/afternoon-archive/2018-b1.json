@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "id": "2018-b1",
+  "section": "b1",
+  "title": "平成30年度 春期",
+  "paperUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_pm_pm1_qs.pdf",
+  "answerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_pm_pm1_ans.pdf",
+  "commentaryUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_pm_pm1_cmnt.pdf",
+  "questions": [
+    {
+      "id": "2018-b1-1",
+      "number": 1,
+      "title": "SaaSを利用した営業支援システムを導入するプロジェクト",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2018-b1-q1.webp",
+          "alt": "IPA 平成30年度 春期 PM 午後Ⅰ 問1 問題冊子",
+          "width": 1100,
+          "height": 8167
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "",
+          "id": "q1-1",
+          "label": "設問1（1） 空欄 a",
+          "max": 20
+        },
+        {
+          "prompt": "",
+          "id": "q1-2",
+          "label": "設問1（2） 空欄 b",
+          "max": 20
+        },
+        {
+          "prompt": "",
+          "id": "q2-1",
+          "label": "設問2（1）",
+          "max": 30
+        },
+        {
+          "prompt": "",
+          "id": "q2-2",
+          "label": "設問2（2）",
+          "max": 35
+        },
+        {
+          "prompt": "",
+          "id": "q2-3",
+          "label": "設問2（3）",
+          "max": 25
+        },
+        {
+          "prompt": "",
+          "id": "q3-1",
+          "label": "設問3（1）",
+          "max": 25
+        },
+        {
+          "prompt": "",
+          "id": "q3-2",
+          "label": "設問3（2） 空欄 c",
+          "max": 30
+        },
+        {
+          "prompt": "",
+          "id": "q3-3",
+          "label": "設問3（3）",
+          "max": 25
+        }
+      ]
+    },
+    {
+      "id": "2018-b1-2",
+      "number": 2,
+      "title": "システム開発プロジェクトの品質管理",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2018-b1-q2.webp",
+          "alt": "IPA 平成30年度 春期 PM 午後Ⅰ 問2 問題冊子",
+          "width": 1100,
+          "height": 8167
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "",
+          "id": "q1-1",
+          "label": "設問1（1）",
+          "max": 20
+        },
+        {
+          "prompt": "",
+          "id": "q1-2",
+          "label": "設問1（2）",
+          "max": 35
+        },
+        {
+          "prompt": "",
+          "id": "q2-1",
+          "label": "設問2（1）",
+          "max": 35
+        },
+        {
+          "prompt": "",
+          "id": "q2-2",
+          "label": "設問2（2）",
+          "max": 15
+        },
+        {
+          "prompt": "百分率を小数第1位まで。「99.9%」の形式。",
+          "id": "q3-1-a",
+          "label": "設問3（1） イ"
+        },
+        {
+          "prompt": "百分率を小数第1位まで。「99.9%」の形式。",
+          "id": "q3-1-b",
+          "label": "設問3（1） ロ"
+        },
+        {
+          "prompt": "",
+          "id": "q3-2",
+          "label": "設問3（2）",
+          "max": 30
+        },
+        {
+          "prompt": "",
+          "id": "q3-3",
+          "label": "設問3（3） 空欄 a",
+          "max": 35
+        }
+      ]
+    },
+    {
+      "id": "2018-b1-3",
+      "number": 3,
+      "title": "情報システム刷新プロジェクトのコミュニケーション",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2018-b1-q3.webp",
+          "alt": "IPA 平成30年度 春期 PM 午後Ⅰ 問3 問題冊子",
+          "width": 1100,
+          "height": 8167
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "",
+          "id": "q1-1",
+          "label": "設問1（1）",
+          "max": 30
+        },
+        {
+          "prompt": "",
+          "id": "q1-2",
+          "label": "設問1（2）",
+          "max": 40
+        },
+        {
+          "prompt": "",
+          "id": "q1-3",
+          "label": "設問1（3）",
+          "max": 35
+        },
+        {
+          "prompt": "",
+          "id": "q2-1",
+          "label": "設問2（1） 空欄 a"
+        },
+        {
+          "prompt": "",
+          "id": "q2-2",
+          "label": "設問2（2）",
+          "max": 40
+        },
+        {
+          "prompt": "",
+          "id": "q3-1",
+          "label": "設問3（1） 空欄 b"
+        },
+        {
+          "prompt": "",
+          "id": "q3-2",
+          "label": "設問3（2）",
+          "max": 35
+        },
+        {
+          "prompt": "",
+          "id": "q3-3",
+          "label": "設問3（3）",
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

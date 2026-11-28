@@ -1,6 +1,7 @@
 import {
   CATEGORIES, STUDY_STORAGE_KEY, getStats, loadState, mergeQuestions, saveState, selectQuestions, validatePack,
 } from './study.mjs';
+import { mountAfternoon } from './afternoon.mjs';
 
 const icons = {
   home: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/>',
@@ -31,6 +32,7 @@ const icons = {
 const pages = [
   { id: 'home', label: 'ホーム', title: '学習ダッシュボード', icon: 'home' },
   { id: 'study', label: '問題演習', title: '問題演習', icon: 'book' },
+  { id: 'afternoon', label: '午後試験', title: '午後試験', icon: 'clipboard' },
   { id: 'history', label: '学習履歴', title: '学習履歴', icon: 'chart' },
   { id: 'manage', label: '問題管理', title: '問題管理', icon: 'database' },
 ];
@@ -49,6 +51,7 @@ let ready = false;
 let offlineReady = false;
 let historyLimit = 10;
 let toastTimer;
+let disposeAfternoon;
 
 function icon(name, size = 22) {
   return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
@@ -329,9 +332,18 @@ function manage() {
 
 function render(focus = false) {
   renderChrome();
+  const current = pageId();
+  if (current === 'afternoon') {
+    disposeAfternoon ??= mountAfternoon(main, { storage, notify, focus });
+    return;
+  }
+  if (disposeAfternoon) {
+    disposeAfternoon();
+    disposeAfternoon = undefined;
+  }
   if (!ready) return;
   const stats = getStats(questions, state.attempts);
-  const view = { home, study, quiz, history, manage }[pageId()];
+  const view = { home, study, quiz, history, manage }[current];
   main.innerHTML = view(stats);
   main.removeAttribute('aria-busy');
   if (focus) {
@@ -515,7 +527,7 @@ window.addEventListener('storage', (event) => {
 });
 
 async function loadApp() {
-  renderChrome();
+  render();
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => {
       offlineReady = true;
@@ -530,6 +542,7 @@ async function loadApp() {
     ready = true;
     render();
   } catch {
+    if (pageId() === 'afternoon') return;
     main.removeAttribute('aria-busy');
     main.innerHTML = '<section class="panel loading" role="alert"><h1>問題データを読み込めませんでした</h1><p>初回はオンラインで開いてください。パソコンでは、READMEの手順でサーバーを起動します。</p><button class="button button-primary" type="button" data-action="retry">再読み込み</button></section>';
   }

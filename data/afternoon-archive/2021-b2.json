@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "id": "2021-b2",
+  "section": "b2",
+  "title": "令和3年度 秋期",
+  "paperUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_pm_pm2_qs.pdf",
+  "answerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_pm_pm2_ans.pdf",
+  "commentaryUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_pm_pm2_cmnt.pdf",
+  "questions": [
+    {
+      "id": "2021-b2-1",
+      "number": 1,
+      "title": "システム開発プロジェクトにおけるプロジェクトチーム内の対立の解消について",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2021-b2-q1.webp",
+          "alt": "IPA 令和3年度 秋期 PM 午後Ⅱ 問1 問題冊子",
+          "width": 1100,
+          "height": 1619
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "プロジェクトの名称と概要、あなたがどのような立場や役割で関わったかを整理する。",
+          "id": "overview",
+          "label": "論述の対象とするプロジェクトの概要",
+          "guide": "プロジェクトの設定と自身の役割を、設問ア〜ウまで一貫させる。"
+        },
+        {
+          "prompt": "プロジェクトの特徴、チームに定めた行動の基本原則、対立につながる兆候を述べる。",
+          "id": "a",
+          "label": "設問ア",
+          "max": 800
+        },
+        {
+          "prompt": "実行中に作業の進め方を巡って生じた対立、実施した解消策、行動の基本原則の改善策を述べる。",
+          "id": "i",
+          "label": "設問イ",
+          "min": 800,
+          "max": 1600
+        },
+        {
+          "prompt": "解消策と改善策の実施状況、結果の評価、今後の改善点を述べる。",
+          "id": "u",
+          "label": "設問ウ",
+          "min": 600,
+          "max": 1200
+        }
+      ]
+    },
+    {
+      "id": "2021-b2-2",
+      "number": 2,
+      "title": "システム開発プロジェクトにおけるスケジュールの管理について",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2021-b2-q2.webp",
+          "alt": "IPA 令和3年度 秋期 PM 午後Ⅱ 問2 問題冊子",
+          "width": 1100,
+          "height": 1619
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "プロジェクトの名称と概要、あなたがどのような立場や役割で関わったかを整理する。",
+          "id": "overview",
+          "label": "論述の対象とするプロジェクトの概要",
+          "guide": "プロジェクトの設定と自身の役割を、設問ア〜ウまで一貫させる。"
+        },
+        {
+          "prompt": "プロジェクトの特徴と目標、スケジュール管理の仕組みを述べる。",
+          "id": "a",
+          "label": "設問ア",
+          "max": 800
+        },
+        {
+          "prompt": "完了日の遅延につながると判断した進捗差異とその根拠、原因への対応策と遅延の挽回策を述べる。",
+          "id": "i",
+          "label": "設問イ",
+          "min": 800,
+          "max": 1600
+        },
+        {
+          "prompt": "対応策と挽回策を実施した状況、その評価、今後の改善点を述べる。",
+          "id": "u",
+          "label": "設問ウ",
+          "min": 600,
+          "max": 1200
+        }
+      ]
+    }
+  ]
+}
