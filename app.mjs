@@ -1,5 +1,5 @@
 import {
-  CATEGORIES, STUDY_STORAGE_KEY, getStats, loadState, mergeQuestions, saveState, selectQuestions, validatePack,
+  CATEGORIES, STUDY_STORAGE_KEY, getStats, loadState, mergeQuestions, saveState, selectQuestions, validateAm2Archive, validatePack,
 } from './study.mjs';
 import { mountAfternoon } from './afternoon.mjs';
 
@@ -36,7 +36,10 @@ const pages = [
   { id: 'history', label: '学習履歴', title: '学習履歴', icon: 'chart' },
   { id: 'manage', label: '問題管理', title: '問題管理', icon: 'database' },
 ];
-const modes = { random: 'ランダム演習', category: '分野別演習', review: '間違えた問題の復習' };
+const modes = {
+  random: 'ランダム演習', category: '分野別演習', review: '間違えた問題の復習',
+  'archive-random': '過去問ランダム演習', 'archive-year': '年度別の過去問演習',
+};
 const marks = ['ア', 'イ', 'ウ', 'エ'];
 const categoryById = new Map(CATEGORIES.map((category) => [category.id, category]));
 const main = document.querySelector('#main-content');
@@ -45,6 +48,10 @@ let storage;
 try { storage = window.localStorage; } catch { /* Saving errors are shown when a change is made. */ }
 let state = loadState(storage);
 let baseQuestions = [];
+let archiveEditions = [];
+let archivedQuestions = [];
+let archiveStatus = 'loading';
+let practiceSource = '';
 let questions = [];
 let questionsById = new Map();
 let ready = false;
@@ -93,8 +100,9 @@ function renderChrome() {
 
 function rebuildQuestions() {
   // A bundled ID takes precedence if a future release ships an existing local ID.
-  const bundledIds = new Set(baseQuestions.map(({ id }) => id));
-  questions = mergeQuestions(baseQuestions, state.customQuestions.filter(({ id }) => !bundledIds.has(id)));
+  const bundled = [...baseQuestions, ...archivedQuestions];
+  const bundledIds = new Set(bundled.map(({ id }) => id));
+  questions = mergeQuestions(bundled, state.customQuestions.filter(({ id }) => !bundledIds.has(id)));
   questionsById = new Map(questions.map((question) => [question.id, question]));
 }
 
@@ -143,16 +151,23 @@ function activeSession() {
   return session && !session.completed && session.ids.every((id) => questionsById.has(id)) ? session : null;
 }
 
+function sessionLabel(session) {
+  return session.mode === 'archive-year'
+    ? archiveEditions.find(({ year }) => year === session.year)?.label ?? modes[session.mode]
+    : modes[session.mode];
+}
+
 function home(stats) {
   const percent = stats.total ? Math.round(100 * stats.uniqueAnswered / stats.total) : 0;
   const resume = activeSession();
+  const quickMode = archivedQuestions.length ? 'archive-random' : 'random';
   return `${intro('学習ダッシュボード', 'IPA プロジェクトマネージャ試験対策')}
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <div class="hero-subject">${icon('book', 15)} 科目A-2 ／ 午前Ⅱ</div>
       <h2 id="hero-title">通勤時間で、<br>午前Ⅱ対策。</h2>
-      <p>${resume ? `${modes[resume.mode]}を途中から再開できます。` : '1回5問から。スキマ時間に4択演習。'}</p>
-      <button class="button button-mint" type="button" ${resume ? 'data-action="resume"' : 'data-start="random" data-size="5"'}>${icon('play', 16)} ${resume ? '演習を再開' : '5問の演習をはじめる'}</button>
+      <p>${resume ? `${escapeHtml(sessionLabel(resume))}を途中から再開できます。` : '1回5問から。スキマ時間に4択演習。'}</p>
+      <button class="button button-mint" type="button" ${resume ? 'data-action="resume"' : `data-start="${quickMode}" data-size="5"`}>${icon('play', 16)} ${resume ? '演習を再開' : '5問の演習をはじめる'}</button>
     </div>
     <div class="hero-visual">
       <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
@@ -172,7 +187,7 @@ function home(stats) {
     <section class="panel shortcuts-panel" aria-labelledby="shortcuts-title">
       <div class="section-heading"><div><h2 id="shortcuts-title">演習メニュー</h2><p>学習方法を選ぶ</p></div><span class="section-icon">${icon('book', 19)}</span></div>
       <div class="shortcut-list">
-        ${shortcut('shuffle', 'lavender', 'ランダム演習', '全分野からランダムに5問', 'button', 'data-start="random" data-size="5"')}
+        ${shortcut('shuffle', 'lavender', 'ランダム演習', archivedQuestions.length ? '過去問からランダムに5問' : '全分野からランダムに5問', 'button', `data-start="${quickMode}" data-size="5"`)}
         ${shortcut('layers', 'mint', '分野別演習', '7分野から選んで学習', 'a', 'href="#study"')}
         ${shortcut('rotate', 'peach', '間違えた問題を復習', stats.reviewCount ? `${stats.reviewCount}問が復習できます` : '不正解になるとここに追加', 'button', 'data-start="review" data-size="5"')}
       </div>
@@ -191,19 +206,39 @@ function intro(title, detail) {
   return `<div class="intro"><h1 id="page-title" tabindex="-1">${title}</h1><p>${detail}</p></div>`;
 }
 
+function practicePicker() {
+  const source = practiceSource || (archivedQuestions.length ? 'archive' : 'original');
+  const edition = archiveEditions.find(({ year }) => String(year) === source);
+  const mode = edition ? 'archive-year' : source === 'archive' ? 'archive-random' : 'random';
+  const total = edition?.questions.length ?? (mode === 'archive-random' ? archivedQuestions.length : questions.length - archivedQuestions.length);
+  const sizes = edition ? [total] : [...new Set([5, 10].filter((size) => size < total).concat(total))];
+  let detail = `全${total}問からランダムに出題します。`;
+  if (edition) {
+    detail = `本試験の出題順で全${total}問を解きます。${edition.excluded.length ? ` IPAが無効とした問${edition.excluded.map(({ number }) => number).join('・')}を除きます。` : ''}`;
+  }
+  return `<div class="practice-source">
+    <label for="practice-source">出題範囲</label>
+    <select id="practice-source">
+      ${archivedQuestions.length ? `<option value="archive" ${source === 'archive' ? 'selected' : ''}>過去問 ${archiveEditions.length}年分（ランダム）</option>` : ''}
+      ${archiveEditions.map(({ year, label }) => `<option value="${year}" ${String(year) === source ? 'selected' : ''}>${escapeHtml(label)}</option>`).join('')}
+      <option value="original" ${source === 'original' ? 'selected' : ''}>オリジナル・追加問題</option>
+    </select>
+  </div>
+  <p>${detail}</p>
+  ${archiveStatus === 'error' ? '<p role="status">過去問を読み込めませんでした。通信できる状態で開き直してください。</p>' : ''}
+  <div class="button-group">
+    ${sizes.map((size, index) => `<button class="button ${index === 0 ? 'button-primary' : 'button-outline'}" type="button" data-start="${mode}" data-size="${size}" ${edition ? `data-year="${edition.year}"` : ''} ${size ? '' : 'disabled'}>${size === total ? `全${size}問` : `${size}問`}</button>`).join('')}
+  </div>`;
+}
+
 function study(stats) {
   const session = activeSession();
   return `${intro('問題演習', '科目A-2（旧・午前Ⅱ）の4択問題')}
-    ${session ? `<div class="resume-banner">${icon('play', 21)}<div><strong>途中の演習があります</strong><span>${modes[session.mode]} · ${session.index + 1} / ${session.ids.length}問</span></div><button class="button button-primary" type="button" data-action="resume">再開する</button></div>` : ''}
+    ${session ? `<div class="resume-banner">${icon('play', 21)}<div><strong>途中の演習があります</strong><span>${escapeHtml(sessionLabel(session))} · ${session.index + 1} / ${session.ids.length}問</span></div><button class="button button-primary" type="button" data-action="resume">再開する</button></div>` : ''}
     <div class="mode-grid">
       <section class="panel mode-card">
         <span class="icon-box lavender">${icon('shuffle')}</span>
-        <h2>ランダム演習</h2><p>全${stats.total}問からランダムに出題します。</p>
-        <div class="button-group">
-          <button class="button button-primary" type="button" data-start="random" data-size="5">5問</button>
-          <button class="button button-outline" type="button" data-start="random" data-size="10">10問</button>
-          <button class="button button-outline" type="button" data-start="random" data-size="${stats.total}">全${stats.total}問</button>
-        </div>
+        <h2>ランダム・年度別演習</h2><div id="practice-picker">${practicePicker()}</div>
       </section>
       <section class="panel mode-card">
         <span class="icon-box peach">${icon('rotate')}</span>
@@ -220,6 +255,18 @@ function study(stats) {
     </section>`;
 }
 
+function paperPreview(question) {
+  const { src, x, y, width, height, atlasWidth } = question.paper;
+  return `<div class="question-paper">
+    <div class="question-paper-tools"><button class="button button-outline" type="button" data-action="zoom-paper" aria-controls="official-question" aria-pressed="false">問題文を拡大</button></div>
+    <div id="official-question" class="question-paper-scroll">
+      <div class="question-paper-crop" style="aspect-ratio:${width}/${height}">
+        <img src="${escapeHtml(src)}" alt="${escapeHtml(`${question.source}の問題文・選択肢`)}" style="width:${atlasWidth / width * 100}%;left:${-x / width * 100}%;top:${-y / height * 100}%">
+      </div>
+    </div>
+  </div>`;
+}
+
 function quiz() {
   const session = state.session;
   if (!session || session.ids.some((id) => !questionsById.has(id))) {
@@ -231,12 +278,13 @@ function quiz() {
   const category = categoryById.get(question.category);
   const progress = Math.round(100 * (session.index + Number(Boolean(attempt))) / session.ids.length);
   return `<div class="quiz-width">
-    <div class="quiz-top"><a class="text-link" href="#study">演習メニュー</a><span>${modes[session.mode]}</span></div>
+    <div class="quiz-top"><a class="text-link" href="#study">演習メニュー</a><span>${escapeHtml(sessionLabel(session))}</span></div>
     <div class="quiz-progress"><span>進捗</span><strong>${session.index + 1} / ${session.ids.length}問</strong></div>
     <div class="bar-track quiz-bar" role="progressbar" aria-label="演習の進捗" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div>
     <section class="panel question-panel">
       <div class="question-meta"><span class="tag">${icon(category.icon, 15)} ${category.label}</span><span>${escapeHtml(question.source)}</span></div>
-      <h1 id="page-title" tabindex="-1">${escapeHtml(question.prompt)}</h1>
+      <h1 id="page-title" tabindex="-1">${question.paper ? `問${question.number}` : escapeHtml(question.prompt)}</h1>
+      ${question.paper ? paperPreview(question) : ''}
       <form id="quiz-form">
         <fieldset class="choices" ${attempt ? 'disabled' : ''}><legend class="sr-only">選択肢</legend>
           ${question.choices.map((choice, index) => {
@@ -244,7 +292,7 @@ function quiz() {
             const wrong = attempt && index === attempt.choice && !attempt.correct;
             return `<label class="choice ${correct ? 'choice-correct' : ''} ${wrong ? 'choice-wrong' : ''}">
               <input type="radio" name="choice" value="${index}" ${session.choice === index ? 'checked' : ''}>
-              <span class="choice-letter">${marks[index]}</span><span class="choice-text">${escapeHtml(choice)}</span>
+              <span class="choice-letter">${marks[index]}</span>${question.paper && choice === marks[index] ? '<span class="sr-only">を選択</span>' : `<span class="choice-text">${escapeHtml(choice)}</span>`}
               ${correct ? `<span class="choice-status">${icon('check', 18)}<span class="sr-only">正解</span></span>` : ''}
               ${wrong ? `<span class="choice-status">${icon('close', 18)}<span class="sr-only">選択した不正解</span></span>` : ''}
             </label>`;
@@ -254,7 +302,8 @@ function quiz() {
       </form>
       ${attempt ? `<section class="explanation ${attempt.correct ? 'is-correct' : 'is-wrong'}">
         <h2 id="answer-feedback" tabindex="-1">${icon(attempt.correct ? 'check' : 'close', 20)} ${attempt.correct ? '正解' : '不正解'} <span>正解は「${marks[question.answer]}」</span></h2>
-        <h3>解説</h3><p>${escapeHtml(question.explanation)}</p>
+        <h3>${question.year ? '学習用解説（生成AI）' : '解説'}</h3><p>${escapeHtml(question.explanation)}</p>
+        ${question.year ? `<div class="question-sources"><a class="text-link" href="${escapeHtml(question.sourceUrl)}#page=${question.page}" target="_blank" rel="noopener">問題冊子（IPA）</a><a class="text-link" href="${escapeHtml(question.answerUrl)}" target="_blank" rel="noopener">公式解答（IPA）</a></div>` : ''}
       </section>
       <div class="quiz-actions"><button class="button button-primary" type="button" data-action="next">${session.index + 1 === session.ids.length ? '結果を見る' : '次の問題へ'}</button></div>` : ''}
     </section>
@@ -265,7 +314,7 @@ function result(session) {
   const correct = session.answers.filter((attempt) => attempt.correct).length;
   const rate = Math.round(100 * correct / session.ids.length);
   return `<div class="quiz-width">
-    ${intro('演習結果', `${modes[session.mode]} · 全${session.ids.length}問`)}
+    ${intro('演習結果', `${escapeHtml(sessionLabel(session))} · 全${session.ids.length}問`)}
     <section class="panel result-panel">
       <span class="icon-box mint">${icon('check', 24)}</span>
       <h2>正答率</h2><div class="result-rate">${rate}<small>%</small></div>
@@ -294,7 +343,7 @@ function history(stats) {
         ${attempts.length ? `<ul class="history-list">${attempts.slice(0, historyLimit).map(({ questionId, correct, at }) => {
           const question = questionsById.get(questionId);
           return `<li><span class="history-status ${correct ? 'correct' : 'wrong'}">${icon(correct ? 'check' : 'close', 16)}${correct ? '正解' : '不正解'}</span>
-            <div><strong>${escapeHtml(question.prompt)}</strong><small>${categoryById.get(question.category).label} · ${dateFormat.format(new Date(at))}</small></div></li>`;
+            <div><strong>${escapeHtml(question.prompt)}</strong><small>${question.year ? `${escapeHtml(question.source)} · ` : ''}${categoryById.get(question.category).label} · ${dateFormat.format(new Date(at))}</small></div></li>`;
         }).join('')}</ul>
         ${attempts.length > historyLimit ? '<button class="button button-outline" type="button" data-action="more-history">さらに表示</button>' : ''}`
         : `<div class="empty-state"><span class="icon-box lavender">${icon('chart')}</span><p>最初の演習を解くと、ここに履歴が表示されます。</p><a class="text-link" href="#study">問題演習を選ぶ</a></div>`}
@@ -304,7 +353,7 @@ function history(stats) {
 
 function manage() {
   return `${intro('問題管理', '自作問題を入力するか、JSONファイルからまとめて追加できます。')}
-    <div class="manage-summary"><span class="icon-box lavender">${icon('database')}</span><div><strong>${questions.length}問</strong><span>登録済み · オリジナル ${baseQuestions.length}問 ／ 追加 ${questions.length - baseQuestions.length}問</span></div></div>
+    <div class="manage-summary"><span class="icon-box lavender">${icon('database')}</span><div><strong>${questions.length}問</strong><span>オリジナル ${baseQuestions.length}問 ／ 過去問 ${archivedQuestions.length}問 ／ 追加 ${questions.length - baseQuestions.length - archivedQuestions.length}問</span></div></div>
     <div class="manage-layout">
       <section class="panel manage-panel">
         <div class="section-heading"><div><h2>問題を入力</h2><p>追加した問題はこの端末で出題されます。</p></div></div>
@@ -352,15 +401,16 @@ function render(focus = false) {
   }
 }
 
-function startSession(mode, category, size) {
-  const selected = selectQuestions(questions, state.attempts, { mode, category, size });
+function startSession(mode, category, size, year) {
+  const pool = mode === 'random' ? questions.filter((question) => !question.year) : questions;
+  const selected = selectQuestions(pool, state.attempts, { mode, category, size, year });
   if (!selected.length) {
     notify('今は復習する問題がありません。');
     return;
   }
   if (activeSession() && !window.confirm('途中の演習を終了して、新しい演習をはじめますか？ これまでの解答は履歴に残ります。')) return;
   state.session = {
-    mode, category: category || null, ids: selected.map(({ id }) => id),
+    mode, category: category || null, year: year || null, ids: selected.map(({ id }) => id),
     index: 0, choice: null, answers: [], completed: false,
   };
   persist();
@@ -484,12 +534,17 @@ function downloadTemplate() {
 main.addEventListener('click', (event) => {
   const button = event.target.closest('button');
   if (!button || button.disabled) return;
-  const { start, category, size, action } = button.dataset;
-  if (start) startSession(start, category, Number(size));
+  const { start, category, size, year, action } = button.dataset;
+  if (start) startSession(start, category, Number(size), Number(year));
   if (action === 'resume') navigate('quiz');
   if (action === 'next') nextQuestion();
   if (action === 'template') downloadTemplate();
   if (action === 'retry') location.reload();
+  if (action === 'zoom-paper') {
+    const expanded = button.closest('.question-paper').classList.toggle('is-expanded');
+    button.setAttribute('aria-pressed', String(expanded));
+    button.textContent = expanded ? '問題文を元の大きさに戻す' : '問題文を拡大';
+  }
   if (action === 'more-history') {
     historyLimit += 10;
     render();
@@ -500,6 +555,12 @@ main.addEventListener('click', (event) => {
 });
 
 main.addEventListener('change', (event) => {
+  if (event.target.id === 'practice-source') {
+    practiceSource = event.target.value;
+    main.querySelector('#practice-picker').innerHTML = practicePicker();
+    main.querySelector('#practice-source').focus({ preventScroll: true });
+    return;
+  }
   if (event.target.name !== 'choice' || !activeSession()) return;
   state.session.choice = Number(event.target.value);
   document.querySelector('#submit-answer').disabled = false;
@@ -535,9 +596,17 @@ async function loadApp() {
     }).catch(() => {});
   }
   try {
-    const response = await fetch('./data/questions.json');
+    const [response, archive] = await Promise.all([fetch('./data/questions.json'),
+      fetch('./data/am2-archive/questions.json').then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      }).then(validateAm2Archive).catch(() => null),
+    ]);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     baseQuestions = validatePack(await response.json());
+    archiveEditions = archive ?? [];
+    archivedQuestions = archiveEditions.flatMap(({ questions }) => questions);
+    archiveStatus = archive ? 'ready' : 'error';
     rebuildQuestions();
     ready = true;
     render();

@@ -9,7 +9,7 @@ export const CATEGORIES = [
 ];
 
 const CATEGORY_IDS = new Set(CATEGORIES.map(({ id }) => id));
-const MODES = new Set(['random', 'category', 'review']);
+const MODES = new Set(['random', 'category', 'review', 'archive-random', 'archive-year']);
 export const STUDY_STORAGE_KEY = 'pm-master:study:v1';
 const QUESTION_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
 const DAY_MS = 86_400_000;
@@ -72,6 +72,47 @@ export function validatePack(pack) {
   });
 }
 
+function ipaPdf(value) {
+  return typeof value === 'string' && /^https:\/\/www\.ipa\.go\.jp\/shiken\/mondai-kaiotu\/[\w/-]+\.pdf$/.test(value);
+}
+
+export function validateAm2Archive(archive) {
+  if (archive?.version !== 1 || !Array.isArray(archive.editions) || !archive.editions.length) {
+    throw new Error('午前Ⅱの過去問データの形式が無効です。');
+  }
+  const years = new Set();
+  return archive.editions.map(({ year, label, sourceUrl, answerUrl, excluded = [], questions }) => {
+    if (!Number.isInteger(year) || year < 2000 || year > 2099 || years.has(year) ||
+        !isText(label) || !ipaPdf(sourceUrl) || !ipaPdf(answerUrl) || !Array.isArray(excluded) ||
+        !Array.isArray(questions) || questions.length < 1 || questions.length + excluded.length !== 25) {
+      throw new Error('午前Ⅱの年度データが無効です。');
+    }
+    years.add(year);
+    const numbers = new Set();
+    for (const entry of [...questions, ...excluded]) {
+      if (!Number.isInteger(entry?.number) || entry.number < 1 || entry.number > 25 || numbers.has(entry.number)) {
+        throw new Error(`${year}年度の問番号が無効です。`);
+      }
+      numbers.add(entry.number);
+    }
+    if (excluded.some(({ reason }) => !isText(reason))) throw new Error(`${year}年度の採点対象外の情報が無効です。`);
+    const entries = validatePack({ version: 1, questions: questions.map((question) => ({ ...question, section: 'am2' })) });
+    const imagePattern = new RegExp(`^\\./data/am2-archive/${year}-p[1-9]\\.webp$`);
+    const normalized = entries.map((entry, index) => {
+      const { number, page, paper } = questions[index];
+      if (entry.id !== `ipa-am2-${year}-${String(number).padStart(2, '0')}` || !Number.isInteger(page) || page < 2 ||
+          !paper || typeof paper.src !== 'string' || !imagePattern.test(paper.src) ||
+          ![paper.x, paper.y, paper.width, paper.height, paper.atlasWidth, paper.atlasHeight].every(Number.isInteger) ||
+          paper.x < 0 || paper.y < 0 || paper.width < 1 || paper.height < 1 ||
+          paper.x + paper.width > paper.atlasWidth || paper.y + paper.height > paper.atlasHeight) {
+        throw new Error(`${year}年度 問${number}の問題画像が無効です。`);
+      }
+      return { ...entry, year, number, page, paper, sourceUrl, answerUrl };
+    });
+    return { year, label, excluded, questions: normalized.sort((left, right) => left.number - right.number) };
+  }).sort((left, right) => right.year - left.year);
+}
+
 export function mergeQuestions(current, incoming) {
   const byId = new Map(current.map((question) => [question.id, question]));
   for (const question of incoming) {
@@ -109,7 +150,8 @@ function loadSession(session) {
       (session.choice !== null && !isChoice(session.choice)) ||
       !Array.isArray(session.answers) || !session.answers.every(isAttempt) ||
       typeof session.completed !== 'boolean' ||
-      (session.mode === 'category' && !CATEGORY_IDS.has(session.category))) {
+      (session.mode === 'category' && !CATEGORY_IDS.has(session.category)) ||
+      (session.mode === 'archive-year' && !Number.isInteger(session.year))) {
     return null;
   }
   const { answers, choice, completed, ids, index } = session;
@@ -153,15 +195,18 @@ function latestAttempts(attempts) {
   return new Map(attempts.map((attempt) => [attempt.questionId, attempt]));
 }
 
-export function selectQuestions(questions, attempts, { mode = 'random', category, size } = {}, random = Math.random) {
+export function selectQuestions(questions, attempts, { mode = 'random', category, size, year } = {}, random = Math.random) {
   const latest = mode === 'review' ? latestAttempts(attempts) : null;
   const selected = questions.filter((question) => {
     if (question.section !== 'am2') return false;
     if (mode === 'category') return question.category === category;
     if (mode === 'review') return latest.get(question.id)?.correct === false;
+    if (mode === 'archive-random') return Number.isInteger(question.year);
+    if (mode === 'archive-year') return question.year === year;
     return true;
   });
 
+  if (mode === 'archive-year') return selected.sort((left, right) => left.number - right.number).slice(0, size);
   for (let index = selected.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(random() * (index + 1));
     [selected[index], selected[swapIndex]] = [selected[swapIndex], selected[index]];

@@ -137,6 +137,9 @@ h1[tabindex]:focus, h2[tabindex="-1"]:focus, main[tabindex]:focus { outline: non
 .mode-card .icon-box { margin-bottom: 13px; }
 .mode-card p { margin-bottom: 18px; }
 .mode-card > .button, .mode-card .button-group { margin-top: auto; }
+.practice-source { display: grid; gap: 6px; margin: 12px 0 7px; }
+.practice-source label { font-size: .81rem; font-weight: 700; color: var(--navy); }
+.practice-source select { max-width: 100%; min-height: 44px; padding: 7px 10px; background: #fbfcff; border: 1px solid #dfe6f1; border-radius: 8px; }
 .resume-banner { display: flex; align-items: center; gap: 11px; margin-bottom: 15px; padding: 12px 15px; border: 1px solid #d9e6ed; border-radius: 13px; background: #eaf6f3; color: #225b4b; }
 .resume-banner > div { flex: 1; }
 .resume-banner strong, .resume-banner span { display: block; }
@@ -156,6 +159,14 @@ h1[tabindex]:focus, h2[tabindex="-1"]:focus, main[tabindex]:focus { outline: non
 .question-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .75rem; overflow-wrap: anywhere; }
 .tag { display: inline-flex; align-items: center; gap: 5px; border-radius: 6px; padding: 5px 8px; background: #edf1ff; color: #354689; font-weight: 700; }
 .question-panel h1 { margin: 16px 0 21px; font-size: clamp(1.16rem, 2.25vw, 1.55rem); line-height: 1.6; letter-spacing: -.02em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.question-paper { margin-bottom: 17px; }
+.question-paper-tools { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.question-paper-tools .button { min-height: 42px; font-size: .84rem; }
+.question-paper-scroll { overflow-x: auto; border: 1px solid #dfe6f1; border-radius: 8px; background: white; }
+.question-paper-crop { position: relative; overflow: hidden; width: 100%; background: white; }
+.question-paper-crop img { display: block; position: absolute; height: auto; max-width: none; }
+.question-paper.is-expanded .question-paper-crop { width: max(820px, 145%); }
+.question-sources { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 10px; }
 .choices, .question-form fieldset { border: 0; min-inline-size: 0; padding: 0; margin: 0; }
 .choices { display: grid; gap: 8px; }
 .choice { position: relative; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 12px; border: 1px solid #dfe6f2; border-radius: 11px; font-size: 1rem; cursor: pointer; }
