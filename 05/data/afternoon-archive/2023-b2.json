@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "id": "2023-b2",
+  "section": "b2",
+  "title": "令和5年度 秋期",
+  "paperUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_pm2_qs.pdf",
+  "answerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_pm2_ans.pdf",
+  "commentaryUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_pm2_cmnt.pdf",
+  "questions": [
+    {
+      "id": "2023-b2-1",
+      "number": 1,
+      "title": "プロジェクトマネジメント計画の修整（テーラリング）について",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2023-b2-q1.webp",
+          "alt": "IPA 令和5年度 秋期 PM 午後Ⅱ 問1 問題冊子",
+          "width": 1100,
+          "height": 1615
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "プロジェクトの名称と概要、あなたがどのような立場や役割で関わったかを整理する。",
+          "id": "overview",
+          "label": "論述の対象とするプロジェクトの概要",
+          "guide": "プロジェクトの設定と自身の役割を、設問ア〜ウまで一貫させる。"
+        },
+        {
+          "prompt": "プロジェクト目標と、時間・コスト・品質以外で重要と考えたマネジメント対象、その理由を述べる。",
+          "id": "a",
+          "label": "設問ア",
+          "max": 800
+        },
+        {
+          "prompt": "どの対象のマネジメント方法を修整したか、修整の必要性と実施内容を述べる。",
+          "id": "i",
+          "label": "設問イ",
+          "min": 800,
+          "max": 1600
+        },
+        {
+          "prompt": "修整の有効性をどのように監視したか、結果をどう評価し、必要に応じてどう対応したかを述べる。",
+          "id": "u",
+          "label": "設問ウ",
+          "min": 600,
+          "max": 1200
+        }
+      ]
+    },
+    {
+      "id": "2023-b2-2",
+      "number": 2,
+      "title": "組織のプロジェクトマネジメント能力の向上につながるプロジェクト終結時の評価について",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2023-b2-q2.webp",
+          "alt": "IPA 令和5年度 秋期 PM 午後Ⅱ 問2 問題冊子",
+          "width": 1100,
+          "height": 1615
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "プロジェクトの名称と概要、あなたがどのような立場や役割で関わったかを整理する。",
+          "id": "overview",
+          "label": "論述の対象とするプロジェクトの概要",
+          "guide": "プロジェクトの設定と自身の役割を、設問ア〜ウまで一貫させる。"
+        },
+        {
+          "prompt": "プロジェクト固有の事情、未達成の目標と経緯、ステークホルダへの影響を述べる。",
+          "id": "a",
+          "label": "設問ア",
+          "max": 800
+        },
+        {
+          "prompt": "目標未達成の直接原因、根本原因の究明に採った手順、特定した根本原因を述べる。",
+          "id": "i",
+          "label": "設問イ",
+          "min": 800,
+          "max": 1600
+        },
+        {
+          "prompt": "根本原因を踏まえたマネジメント上の再発防止策と、組織に定着させる工夫を述べる。",
+          "id": "u",
+          "label": "設問ウ",
+          "min": 600,
+          "max": 1200
+        }
+      ]
+    }
+  ]
+}

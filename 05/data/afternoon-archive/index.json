@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "editions": [
+    {
+      "year": 2025,
+      "title": "2025年度（令和7年度 秋期）",
+      "paths": {
+        "b1": "./data/afternoon-b1.json",
+        "b2": "./data/afternoon-b2.json"
+      }
+    },
+    {
+      "year": 2024,
+      "title": "2024年度（令和6年度 秋期）",
+      "paths": {
+        "b1": "./data/afternoon-archive/2024-b1.json",
+        "b2": "./data/afternoon-archive/2024-b2.json"
+      }
+    },
+    {
+      "year": 2023,
+      "title": "2023年度（令和5年度 秋期）",
+      "paths": {
+        "b1": "./data/afternoon-archive/2023-b1.json",
+        "b2": "./data/afternoon-archive/2023-b2.json"
+      }
+    },
+    {
+      "year": 2022,
+      "title": "2022年度（令和4年度 秋期）",
+      "paths": {
+        "b1": "./data/afternoon-archive/2022-b1.json",
+        "b2": "./data/afternoon-archive/2022-b2.json"
+      }
+    },
+    {
+      "year": 2021,
+      "title": "2021年度（令和3年度 秋期）",
+      "paths": {
+        "b1": "./data/afternoon-archive/2021-b1.json",
+        "b2": "./data/afternoon-archive/2021-b2.json"
+      }
+    },
+    {
+      "year": 2020,
+      "title": "2020年度（令和2年度 10月）",
+      "paths": {
+        "b1": "./data/afternoon-archive/2020-b1.json",
+        "b2": "./data/afternoon-archive/2020-b2.json"
+      }
+    },
+    {
+      "year": 2019,
+      "title": "2019年度（平成31年度 春期）",
+      "paths": {
+        "b1": "./data/afternoon-archive/2019-b1.json",
+        "b2": "./data/afternoon-archive/2019-b2.json"
+      }
+    },
+    {
+      "year": 2018,
+      "title": "2018年度（平成30年度 春期）",
+      "paths": {
+        "b1": "./data/afternoon-archive/2018-b1.json",
+        "b2": "./data/afternoon-archive/2018-b2.json"
+      }
+    },
+    {
+      "year": 2017,
+      "title": "2017年度（平成29年度 春期）",
+      "paths": {
+        "b1": "./data/afternoon-archive/2017-b1.json",
+        "b2": "./data/afternoon-archive/2017-b2.json"
+      }
+    },
+    {
+      "year": 2016,
+      "title": "2016年度（平成28年度 春期）",
+      "paths": {
+        "b1": "./data/afternoon-archive/2016-b1.json",
+        "b2": "./data/afternoon-archive/2016-b2.json"
+      }
+    },
+    {
+      "year": 2015,
+      "title": "2015年度（平成27年度 春期）",
+      "paths": {
+        "b1": "./data/afternoon-archive/2015-b1.json",
+        "b2": "./data/afternoon-archive/2015-b2.json"
+      }
+    }
+  ]
+}

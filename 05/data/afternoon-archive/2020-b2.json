@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "id": "2020-b2",
+  "section": "b2",
+  "title": "令和2年度 10月",
+  "paperUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_pm_pm2_qs.pdf",
+  "answerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_pm_pm2_ans.pdf",
+  "commentaryUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_pm_pm2_cmnt.pdf",
+  "questions": [
+    {
+      "id": "2020-b2-1",
+      "number": 1,
+      "title": "未経験の技術やサービスを利用するシステム開発プロジェクトについて",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2020-b2-q1.webp",
+          "alt": "IPA 令和2年度 10月 PM 午後Ⅱ 問1 問題冊子",
+          "width": 1100,
+          "height": 1619
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "プロジェクトの名称と概要、あなたがどのような立場や役割で関わったかを整理する。",
+          "id": "overview",
+          "label": "論述の対象とするプロジェクトの概要",
+          "guide": "プロジェクトの設定と自身の役割を、設問ア〜ウまで一貫させる。"
+        },
+        {
+          "prompt": "利用した新技術、プロジェクトの特徴、システム要件、プロジェクトへの要求事項を述べる。",
+          "id": "a",
+          "label": "設問ア",
+          "max": 800
+        },
+        {
+          "prompt": "検証フェーズでの実現性の検証、結果を反映した開発計画の更新、ステークホルダの理解を得るための働き掛けを述べる。",
+          "id": "i",
+          "label": "設問イ",
+          "min": 800,
+          "max": 1600
+        },
+        {
+          "prompt": "検証した内容と検証結果の活用をそれぞれ評価し、今後の改善点を述べる。",
+          "id": "u",
+          "label": "設問ウ",
+          "min": 600,
+          "max": 1200
+        }
+      ]
+    },
+    {
+      "id": "2020-b2-2",
+      "number": 2,
+      "title": "システム開発プロジェクトにおけるリスクのマネジメントについて",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2020-b2-q2.webp",
+          "alt": "IPA 令和2年度 10月 PM 午後Ⅱ 問2 問題冊子",
+          "width": 1100,
+          "height": 1619
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "プロジェクトの名称と概要、あなたがどのような立場や役割で関わったかを整理する。",
+          "id": "overview",
+          "label": "論述の対象とするプロジェクトの概要",
+          "guide": "プロジェクトの設定と自身の役割を、設問ア〜ウまで一貫させる。"
+        },
+        {
+          "prompt": "プロジェクトの特徴と目標、計画段階で特定した外部ステークホルダ起因のリスクと特定理由を述べる。",
+          "id": "a",
+          "label": "設問ア",
+          "max": 800
+        },
+        {
+          "prompt": "リスクの評価方法、策定した対応策、実行中の監視方法を述べる。",
+          "id": "i",
+          "label": "設問イ",
+          "min": 800,
+          "max": 1600
+        },
+        {
+          "prompt": "対応策と監視の実施状況、今後の改善点を述べる。",
+          "id": "u",
+          "label": "設問ウ",
+          "min": 600,
+          "max": 1200
+        }
+      ]
+    }
+  ]
+}

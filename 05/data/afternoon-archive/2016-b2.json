@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "id": "2016-b2",
+  "section": "b2",
+  "title": "平成28年度 春期",
+  "paperUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_pm_pm2_qs.pdf",
+  "answerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_pm_pm2_ans.pdf",
+  "commentaryUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_pm_pm2_cmnt.pdf",
+  "questions": [
+    {
+      "id": "2016-b2-1",
+      "number": 1,
+      "title": "他の情報システムの成果物を再利用した情報システムの構築について",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2016-b2-q1.webp",
+          "alt": "IPA 平成28年度 春期 PM 午後Ⅱ 問1 問題冊子",
+          "width": 1100,
+          "height": 1619
+        }
+      ],
+      "fields": [
+        {
+          "id": "overview",
+          "label": "論述の対象とするプロジェクトの概要",
+          "prompt": "プロジェクトの名称、概要、あなたが担当した役割を整理する。"
+        },
+        {
+          "prompt": "",
+          "id": "a",
+          "label": "設問ア",
+          "max": 800
+        },
+        {
+          "prompt": "",
+          "id": "i",
+          "label": "設問イ",
+          "min": 800,
+          "max": 1600
+        },
+        {
+          "prompt": "",
+          "id": "u",
+          "label": "設問ウ",
+          "min": 600,
+          "max": 1200
+        }
+      ]
+    },
+    {
+      "id": "2016-b2-2",
+      "number": 2,
+      "title": "情報システム開発プロジェクトの実行中におけるリスクのコントロールについて",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2016-b2-q2.webp",
+          "alt": "IPA 平成28年度 春期 PM 午後Ⅱ 問2 問題冊子",
+          "width": 1100,
+          "height": 1619
+        }
+      ],
+      "fields": [
+        {
+          "id": "overview",
+          "label": "論述の対象とするプロジェクトの概要",
+          "prompt": "プロジェクトの名称、概要、あなたが担当した役割を整理する。"
+        },
+        {
+          "prompt": "",
+          "id": "a",
+          "label": "設問ア",
+          "max": 800
+        },
+        {
+          "prompt": "",
+          "id": "i",
+          "label": "設問イ",
+          "min": 800,
+          "max": 1600
+        },
+        {
+          "prompt": "",
+          "id": "u",
+          "label": "設問ウ",
+          "min": 600,
+          "max": 1200
+        }
+      ]
+    }
+  ]
+}

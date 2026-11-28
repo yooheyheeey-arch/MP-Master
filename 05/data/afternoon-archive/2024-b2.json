@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "id": "2024-b2",
+  "section": "b2",
+  "title": "令和6年度 秋期",
+  "paperUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_pm2_qs.pdf",
+  "answerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_pm2_ans.pdf",
+  "commentaryUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_pm2_cmnt.pdf",
+  "questions": [
+    {
+      "id": "2024-b2-1",
+      "number": 1,
+      "title": "予測型のシステム開発プロジェクトにおけるコストのマネジメントについて",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2024-b2-q1.webp",
+          "alt": "IPA 令和6年度 秋期 PM 午後Ⅱ 問1 問題冊子",
+          "width": 1100,
+          "height": 1619
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "プロジェクトの名称と概要、あなたがどのような立場や役割で関わったかを整理する。",
+          "id": "overview",
+          "label": "論述の対象とするプロジェクトの概要",
+          "guide": "プロジェクトの設定と自身の役割を、設問ア〜ウまで一貫させる。"
+        },
+        {
+          "prompt": "予算などのコスト要求、不確かさが見積りに及ぼす影響、ステークホルダとの認識共有に向けた行動を述べる。",
+          "id": "a",
+          "label": "設問ア",
+          "max": 800
+        },
+        {
+          "prompt": "計画段階で合意した予測活動、再見積りの条件、協力の内容、予算との差異への対応方針を述べる。",
+          "id": "i",
+          "label": "設問イ",
+          "min": 800,
+          "max": 1600
+        },
+        {
+          "prompt": "実行段階で再見積りを行ったタイミング、予算との差異、報告して承認を得た対応策を述べる。",
+          "id": "u",
+          "label": "設問ウ",
+          "min": 600,
+          "max": 1200
+        }
+      ]
+    },
+    {
+      "id": "2024-b2-2",
+      "number": 2,
+      "title": "メンバーの状況に応じたリーダーシップの選択について",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "./data/afternoon-archive/2024-b2-q2.webp",
+          "alt": "IPA 令和6年度 秋期 PM 午後Ⅱ 問2 問題冊子",
+          "width": 1100,
+          "height": 1619
+        }
+      ],
+      "fields": [
+        {
+          "prompt": "プロジェクトの名称と概要、あなたがどのような立場や役割で関わったかを整理する。",
+          "id": "overview",
+          "label": "論述の対象とするプロジェクトの概要",
+          "guide": "プロジェクトの設定と自身の役割を、設問ア〜ウまで一貫させる。"
+        },
+        {
+          "prompt": "チームの特性、実行中に生じた外部環境の変化、それが活動を阻害すると考えた理由を述べる。",
+          "id": "a",
+          "label": "設問ア",
+          "max": 800
+        },
+        {
+          "prompt": "悪化したチームの状態、個々のメンバーの状況、選んだリーダーシップによる行動と使い分けの理由を述べる。",
+          "id": "i",
+          "label": "設問イ",
+          "min": 800,
+          "max": 1600
+        },
+        {
+          "prompt": "リーダーシップを発揮して改善したチームの状態を、外部環境の変化への対応結果と併せて評価する。",
+          "id": "u",
+          "label": "設問ウ",
+          "min": 600,
+          "max": 1200
+        }
+      ]
+    }
+  ]
+}
